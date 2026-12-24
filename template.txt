@@ -1,0 +1,23 @@
+@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+set "SELKIE_BAT=%~f0"
+set "SELKIE_MODE=on"
+if /I "%~1"=="/install" goto run
+if /I "%~1"=="/off" goto disable
+echo Selkie's Salvage ^& Co.   /   简体中文补丁 v1.0.0
+echo 1. 安装或更新中文
+echo 2. 停用汉化
+echo 3. 退出
+choice /C 123 /N /M "请选择 [1/2/3] "
+if errorlevel 3 exit /b 0
+if errorlevel 2 goto disable
+goto run
+:disable
+set "SELKIE_MODE=off"
+:run
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop';$work=Join-Path $env:TEMP ('Selkie-'+[guid]::NewGuid().ToString('N'));[void][IO.Directory]::CreateDirectory($work);try{$raw=[IO.File]::ReadAllText($env:SELKIE_BAT);$bytes=[Convert]::FromBase64String($raw.Substring($raw.LastIndexOf('::DATA::')+8));$hash=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','');if($hash -ne 'ZIP_DIGEST'){throw 'ZIP integrity check failed.'};$zip=Join-Path $work 'payload.zip';[IO.File]::WriteAllBytes($zip,$bytes);Add-Type -AssemblyName System.IO.Compression.FileSystem;[IO.Compression.ZipFile]::ExtractToDirectory($zip,$work);& (Join-Path $work 'install.ps1')}catch{Write-Host $_.Exception.Message -ForegroundColor Red;exit 1}finally{foreach($item in [IO.Directory]::EnumerateFiles($work)){[IO.File]::Delete($item)};[IO.Directory]::Delete($work)}"
+set "result=%errorlevel%"
+if "%~1"=="" pause
+exit /b %result%
+::DATA::
