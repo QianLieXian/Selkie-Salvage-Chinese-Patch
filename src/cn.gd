@@ -58,6 +58,14 @@ func added(n):
   update_text(n)
  elif n.get_script():
   var p=n.get_script().resource_path.get_file()
+  # Localize the pool before the dialogue manager counts characters.
+  if p=="ScMouseTalk.gd" and "_text_array" in n:
+   var lines=n.get("_text_array")
+   if lines is Array or lines is PackedStringArray:
+    var localized=lines.duplicate()
+    for i in localized.size():
+     if localized[i] is String:localized[i]=trline(localized[i])
+    n.set("_text_array",localized)
   if p in ["ScUIUpgrade.gd","ScTrinketSpot.gd","ScInteractable.gd","ScMouseTalk.gd","ScShopInteract.gd","ScDialogueNode.gd","ScDialogueQuestion.gd","sc_stat_display.gd","ScTrigger.gd","ScBoatCommand.gd","scfishnetlever.gd"] or n.name=="ObjTrinket":
    for field in fields:
     if field in n and n.get(field) is String:
@@ -117,17 +125,18 @@ func trline(s:String)->String:
  if cache.has(s):return cache[s]
  var v=words.get(s.sha256_text(),"")
  if v=="":v=words.get(s.strip_edges().sha256_text(),"")
+ if v=="" and s.contains("’"):v=words.get(s.strip_edges().replace("’","'").sha256_text(),"")
  if v=="":
   v=s
-  if s.contains("\n"):
-   var lines=s.split("\n")
-   for i in lines.size():lines[i]=trline(lines[i])
-   v="\n".join(lines)
-  elif s.contains("]") and s.contains("[/"):
+  if s.contains("]") and s.contains("[/") and s.find("[/")>s.find("]"):
    var i=s.rfind("]",s.find("[/")-1)
    var j=s.find("[/")
    if i>=0 and j>i+1:v=s.left(i+1)+trline(s.substr(i+1,j-i-1))+s.substr(j)
-  else:
+  if v==s and s.contains("\n"):
+   var lines=s.split("\n")
+   for i in lines.size():lines[i]=trline(lines[i])
+   v="\n".join(lines)
+  elif v==s and not s.contains("[/"):
    for k in ["SKY POLLUTION","OCEAN POLLUTION","Fuel Use","Cell Clear","Difficulty","Drills","Fuel","Delete File","Are you sure?","Are you sure","Playtime","Hold to skip","Hold to Skip","Press any key","TRICKSHOT","PERFECT CATCH","PERFECT!","OVERLOAD","MAX LEVEL"]:
     if v.contains(k):v=v.replace(k,words.get(k.sha256_text(),k))
    if v.contains("Press ") and v.contains(" to "):

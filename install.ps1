@@ -7,7 +7,7 @@ $ErrorActionPreference='Stop'
 $base=[IO.Path]::GetDirectoryName($env:SELKIE_BAT)
 $cfg=Join-Path $base 'override.cfg'
 $dir=Join-Path $base 'Selkie-ZH'
-$marker='; Selkie-ZH v1.0.0'
+$marker='; Selkie-ZH v1.0.1'
 $stamp=[guid]::NewGuid().ToString('N').Substring(0,8)
 $utf=[Text.UTF8Encoding]::new($false)
 $exe=Join-Path $base 'Selkie.exe'
@@ -15,7 +15,7 @@ if(Get-Process -Name Selkie -ErrorAction SilentlyContinue | Where-Object {$_.Pat
 $old=Test-Path -LiteralPath $cfg
 if($old){
  $lines=[IO.File]::ReadAllLines($cfg)
- if($lines.Length -ne 3 -or $lines[0] -ne $marker -or $lines[1] -ne '[autoload]' -or $lines[2] -notmatch '^SelkieChinese="\*[^"]+/Selkie-ZH/cn.gd"$'){throw '已有其他 override.cfg，未覆盖。请先备份并移走原配置。'}
+ if($lines.Length -ne 3 -or $lines[0] -notin @($marker,'; Selkie-ZH v1.0.0') -or $lines[1] -ne '[autoload]' -or $lines[2] -notmatch '^SelkieChinese="\*[^"]+/Selkie-ZH/cn.gd"$'){throw '已有其他 override.cfg，未覆盖。请先备份并移走原配置。'}
 }
 if($env:SELKIE_MODE -eq 'off'){
  if(!$old){throw '未发现本补丁的配置。'}
@@ -26,7 +26,7 @@ if($env:SELKIE_MODE -eq 'off'){
 if(!(Test-Path -LiteralPath $exe -PathType Leaf)){throw '请将 BAT 放在 Selkie.exe 旁边。'}
 if((Get-SelkieDigest (Join-Path $base 'Selkie.pck')) -ne 'B9C8DEC6109D3C222DB60575130D583F5C1802A5093273F5115D21B29AE01E84'){throw '游戏版本不匹配。本补丁适配 Steam Build 26396432。'}
 if(Test-Path -LiteralPath $dir){
- if(!(Test-Path -LiteralPath "$dir\Selkie-ZH.version") -or [IO.File]::ReadAllText("$dir\Selkie-ZH.version") -ne $marker){throw 'Selkie-ZH 已存在，无法确认来源。未改动。'}
+ if(!(Test-Path -LiteralPath "$dir\Selkie-ZH.version") -or [IO.File]::ReadAllText("$dir\Selkie-ZH.version") -notin @($marker,'; Selkie-ZH v1.0.0')){throw 'Selkie-ZH 已存在，无法确认来源。未改动。'}
 }
 $stage="$dir.new-$stamp"
 [void][IO.Directory]::CreateDirectory($stage)
