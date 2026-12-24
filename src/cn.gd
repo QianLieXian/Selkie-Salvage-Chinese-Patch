@@ -7,6 +7,7 @@ var pixel = FontFile.new()
 var normal = SystemFont.new()
 var fallback = SystemFont.new()
 var tracked = {}
+var speakers = {}
 var cache = {}
 var sprites = {}
 var sounds = {}
@@ -40,6 +41,7 @@ func _enter_tree():
  for n in get_tree().root.find_children("*","",true,false):added(n)
  setup.call_deferred()
 func removed(n):
+ speakers.erase(n)
  tracked.erase(n)
  sounds.erase(n)
 func added(n):
@@ -60,6 +62,7 @@ func added(n):
   var p=n.get_script().resource_path.get_file()
   # Localize the pool before the dialogue manager counts characters.
   if p=="ScMouseTalk.gd" and "_text_array" in n:
+   speakers[n]=true
    var lines=n.get("_text_array")
    if lines is Array or lines is PackedStringArray:
     var localized=lines.duplicate()
@@ -132,6 +135,10 @@ func trline(s:String)->String:
    var i=s.rfind("]",s.find("[/")-1)
    var j=s.find("[/")
    if i>=0 and j>i+1:v=s.left(i+1)+trline(s.substr(i+1,j-i-1))+s.substr(j)
+  if s.begins_with("CELL ") and s.ends_with(" CLEARED\n+1TP"):
+   v=words["CELL ".sha256_text()]+s.trim_prefix("CELL ").trim_suffix(" CLEARED\n+1TP")+words[" CLEARED\n+1TP".sha256_text()]
+  if s.ends_with(" - Fully Cleared!"):
+   v=trline(s.trim_suffix(" - Fully Cleared!"))+words[" - Fully Cleared!".sha256_text()]
   if v==s and s.contains("\n"):
    var lines=s.split("\n")
    for i in lines.size():lines[i]=trline(lines[i])
@@ -156,7 +163,17 @@ func update_text(n):
   v=trline(s)
  if s!=v:n.text=v
  tracked[n]=v
+# Animation branches bypass the pool. Keep the typewriter length in sync.
+func sync_speakers():
+ for speaker in speakers:
+  var line=speaker.dialogue_node
+  if is_instance_valid(line) and not line.text.is_empty() and english.search(line.text):
+   var translated=trline(line.text)
+   if translated!=line.text:line.text=translated
+func _physics_process(_dt):
+ sync_speakers()
 func _process(_dt):
+ sync_speakers()
  for n in tracked:
   if n.text!=tracked[n]:update_text(n)
  if is_instance_valid(caption) and cues_enabled:

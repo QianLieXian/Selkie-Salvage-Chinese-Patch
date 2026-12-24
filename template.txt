@@ -5,7 +5,7 @@ set "SELKIE_BAT=%~f0"
 set "SELKIE_MODE=on"
 if /I "%~1"=="/install" goto run
 if /I "%~1"=="/off" goto disable
-echo Selkie's Salvage ^& Co.   /   简体中文补丁 v1.0.1
+echo Selkie's Salvage ^& Co.   /   简体中文补丁 v1.0.2
 echo 1. 安装或更新中文
 echo 2. 停用汉化
 echo 3. 退出

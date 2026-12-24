@@ -1,4 +1,11 @@
 $ErrorActionPreference='Stop'
+$dict=[IO.File]::ReadAllText("$PSScriptRoot\src\zh-CN.json")|ConvertFrom-Json
+$required=[IO.File]::ReadAllText("$PSScriptRoot\required.json")|ConvertFrom-Json
+foreach($group in $required.PSObject.Properties){
+ foreach($key in $group.Value){
+  if($dict.$key -notmatch '[\u4e00-\u9fff]'){throw "Missing translation $($group.Name) $key"}
+ }
+}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip=Join-Path $env:TEMP ('Selkie-'+[guid]::NewGuid().ToString('N')+'.zip')
 $out=Join-Path $PSScriptRoot 'Selkie-Salvage-ZH-CN.bat'
