@@ -1,6 +1,71 @@
 # Selkie’s Salvage & Co. ｜ 塞尔姬打捞公司 · 简体中文补丁
 
-[下载 Windows 汉化补丁](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/latest/download/Selkie-Salvage-ZH-CN.bat) · [游戏原版](https://store.steampowered.com/app/4984870/) · [反馈问题](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/issues/new)
+## 多语言下载 / Language patches
+
+**统一安装器 v0.2.0 · Steam Windows Build 26396432** · [下载唯一 BAT](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/download/v0.2.0-i18n/Selkie-Salvage-All-Languages.bat) · [正式发布](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n) · [安装与构建说明](multilingual/README.md)
+
+关闭游戏，双击 BAT，按数字选择语言，再选择游戏文件夹；选 2 可恢复原版英文。简中沿用原汉化；其余九种社区语言均为测试译文，欢迎通过 [Issues](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/issues) 反馈。需要自备原版游戏，付费完整版本尚未实机测试。
+
+Choose one language in the same installer. Simplified Chinese is the primary patch; English is original, and the nine other community translations are experimental.
+
+### 1. 简体中文
+Selkie’s Salvage & Co. 塞尔姬打捞公司简体中文汉化补丁，Windows Steam 一键安装。
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 2. English (original)
+Original English is built into the game. Option 2 restores the original language.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 3. 繁體中文
+《Selkie’s Salvage & Co.》繁體中文化補丁，Windows Steam 一鍵安裝，支援劇情、選單、教學、貼圖文字。
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 4. 日本語
+Selkie’s Salvage & Co. 非公式の日本語化パッチ（Steam / Windows）。会話・メニュー・チュートリアル・画像内の文字に対応。
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 5. 한국어
+Selkie’s Salvage & Co. 비공식 한글 패치・한국어 번역 (Steam Windows). 대화, 메뉴, 튜토리얼 및 이미지 문구를 지원합니다.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 6. Русский
+Selkie’s Salvage & Co. — неофициальный русификатор для Steam Windows: перевод диалогов, меню, обучения и надписей.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 7. Deutsch
+Selkie’s Salvage & Co. – inoffizielle deutsche Übersetzung für Steam unter Windows: Dialoge, Menüs, Tutorials und Bildtexte.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 8. Français
+Selkie’s Salvage & Co. — patch de traduction française pour Steam Windows : dialogues, menus, tutoriels et textes des images.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 9. Español
+Selkie’s Salvage & Co. — parche de traducción al español para Steam Windows: diálogos, menús, tutoriales y textos de imágenes.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 10. Português (Brasil)
+Selkie’s Salvage & Co. — tradução e patch PT-BR para Steam no Windows: diálogos, menus, tutoriais e textos em imagens.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+### 11. Türkçe
+Selkie’s Salvage & Co. — Steam Windows için Türkçe yama: diyaloglar, menüler, öğreticiler ve görsel metinleri.
+
+[Download / 下载](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n)
+
+---
+
+[下载 Windows 汉化补丁](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/download/v1.0.2/Selkie-Salvage-ZH-CN.bat) · [游戏原版](https://store.steampowered.com/app/4984870/) · [反馈问题](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/issues/new)
 
 适配 Windows 版 Steam Build **26396432**，汉化日期 **2026-12-24**。本项目为非官方中文补丁，需要自行安装游戏。
 
