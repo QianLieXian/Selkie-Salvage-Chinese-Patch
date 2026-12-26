@@ -127,8 +127,10 @@ def build(dest):
     assets = {
         'install.ps1': b'\xef\xbb\xbf' + (HERE / 'install.ps1').read_bytes(),
         'catalog.json': dump({'game_build':GAME_BUILD, 'game_sha256':GAME_SHA256,
-                              'locales':[{'id':key, 'name':locales[key]['name']} for key in selected]}),
+                              'locales':[{'id':'zh-CN','name':'简体中文'}, {'id':'en','name':'English (original)'}]+[{'id':key, 'name':locales[key]['name']} for key in selected]}),
     }
+    for name in ('cn.gd','zh-CN.json','art.json',*FONTS):
+        assets['lang/zh-CN/'+name] = (SOURCE / name).read_bytes()
     for font in FONTS:
         assets['fonts/'+font] = (SOURCE / font).read_bytes()
     for locale in selected:
