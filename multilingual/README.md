@@ -8,7 +8,7 @@
 
 ## Install or switch languages
 
-1. Close the game. Download `Selkie-Salvage-Languages.bat` from the multilingual release, then double-click.
+1. Close the game. Download [`Selkie-Salvage-All-Languages.bat`](https://github.com/QianLieXian/Selkie-Salvage-Chinese-Patch/releases/tag/v0.2.0-i18n) from the unified multilingual release, then double-click.
 2. Enter the language number and select the folder containing both **Selkie.exe** and **Selkie.pck**.
 3. Start the game as usual. To remove the language overlay and restore English, run the BAT again, choose **2**, and select the same folder.
 
