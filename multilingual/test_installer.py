@@ -30,36 +30,62 @@ def check(bat, pwsh):
         pck=game/'Selkie.pck'
         exe.write_bytes(b'not an executable')
         pck.write_bytes(dummy)
-        def invoke(locale=None, disable=False, ok=True, contains=None):
-            args=['-Disable'] if disable else ['-Locale',locale or locales[0]]
+        assert locales[:2] == ['zh-CN','en']
+        def invoke(locale=None, disable=False, ok=True, contains=None, number=None):
+            args=['-Disable'] if disable else ([] if number is not None else ['-Locale',locale or locales[0]])
             result=subprocess.run([pwsh,'-NoLogo','-NoProfile','-File',str(installer),
-                '-GamePath',str(game),*args],capture_output=True,text=True,timeout=30)
+                '-GamePath',str(game),*args],input=str(number)+'\n' if number is not None else None,
+                capture_output=True,text=True,timeout=45)
             if (result.returncode==0)!=ok or (contains and contains not in result.stdout+result.stderr):
                 raise RuntimeError(f'{args}: expected success={ok}; got {result.returncode}\n{result.stdout}{result.stderr}')
-        invoke(ok=False,contains='Unsupported Selkie.pck')
+        invoke(number=1,ok=False,contains='Unsupported Selkie.pck')
+        invoke(number=2,ok=False,contains='Unsupported Selkie.pck')
         assert not cfg.exists() and not language_dir.exists()
-        cfg.write_bytes(b'; third-party config\n')
-        invoke(ok=False,contains='belongs to another patch')
-        assert cfg.read_bytes()==b'; third-party config\n'
-        cfg.unlink()
-        # Modify the extracted fixture catalog only to exercise the success branch.
         catalog['game_sha256']=sha256(dummy).hexdigest()
         catalog_path.write_text(json.dumps(catalog),encoding='utf-8')
-        invoke()
-        assert 'SelkieCommunityLanguages' in cfg.read_text()
-        dest=language_dir/locales[0]
-        assert (dest/'locale.gd').is_file() and (dest/'pixel.ttf').is_file()
-        (dest/'disable-cues.txt').touch()
-        invoke()
-        assert (dest/'disable-cues.txt').is_file()
-        if len(locales)>1:
-            invoke(locale=locales[-1])
-            assert ('/'+locales[-1]+'/locale.gd"') in cfg.read_text()
-        invoke(disable=True)
+        cfg.write_bytes(b'; third-party config\n')
+        for num in (1,2,3):
+            invoke(number=num,ok=False,contains='belongs to another patch')
+            assert cfg.read_bytes()==b'; third-party config\n'
+        cfg.unlink()
+        legacy=game/'Selkie-ZH'
+        legacy.mkdir()
+        (legacy/'Selkie-ZH.version').write_text('; Selkie-ZH v1.0.2')
+        (legacy/'cn.gd').write_bytes(b'legacy files remain unchanged')
+        (legacy/'disable-cues.txt').touch()
+        legacy_bytes={p.name:p.read_bytes() for p in legacy.iterdir()}
+        old_config=('; Selkie-ZH v1.0.2\n[autoload]\nSelkieChinese="*'+legacy.as_posix()+'/cn.gd"\n').encode()
+        cfg.write_bytes(old_config)
+        invoke(number=3)
+        assert '/'+locales[2]+'/locale.gd"' in cfg.read_text()
+        assert any(p.read_bytes()==old_config for p in game.glob('override.cfg.old-*'))
+        assert {p.name:p.read_bytes() for p in legacy.iterdir()}==legacy_bytes
+        # Format and actual numeric menu order, including the exact CN files and original English.
+        for number,locale in enumerate(locales,1):
+            invoke(number=number)
+            if locale=='en':
+                assert not cfg.exists()
+                continue
+            dest=language_dir/locale
+            if locale=='zh-CN':
+                assert '/zh-CN/cn.gd"' in cfg.read_text()
+                for asset in ('cn.gd','zh-CN.json','art.json','hand.ttf','pixel.ttf','OFL-Pixel.txt','OFL-ZCOOLKuaiLe.txt'):
+                    assert (dest/asset).read_bytes()==(payload/'lang/zh-CN'/asset).read_bytes()
+                assert (dest/'disable-cues.txt').is_file()
+            else:
+                assert ('/'+locale+'/locale.gd"') in cfg.read_text()
+                assert (dest/'locale.gd').is_file() and (dest/'pixel.ttf').is_file()
+        invoke(number=1)
+        assert (language_dir/'zh-CN'/'disable-cues.txt').is_file()
+        invoke(number=2)
         assert not cfg.exists() and list(game.glob('override.cfg.disabled-*'))
-        invoke(disable=True,contains='No active multilingual patch')
+        # Old Chinese direct restoration also works without deleting the old patch files.
+        cfg.write_bytes(old_config)
+        invoke(number=2)
+        assert not cfg.exists() and {p.name:p.read_bytes() for p in legacy.iterdir()}==legacy_bytes
+        invoke(disable=True,contains='No active language patch')
         assert exe.read_bytes()==b'not an executable' and pck.read_bytes()==dummy
-        print('PASS: PowerShell wrong-build refusal, foreign-config refusal, install, re-install, switch and disable; game inputs unchanged.')
+        print('PASS: PowerShell numeric menu all languages, exact Chinese bytes, original English, legacy migration/restoration, wrong-build and foreign-config refusal; game inputs unchanged.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
