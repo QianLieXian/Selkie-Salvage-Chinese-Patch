@@ -27,7 +27,11 @@ def check_bat(path, godot=None):
         assert all(n == Path(n).as_posix() and '..' not in Path(n).parts for n in archive.namelist())
         catalog = json.loads(archive.read('catalog.json'))
         assert catalog['game_build'] == 26396432 and re.fullmatch(r'[A-F0-9]{64}', catalog['game_sha256'])
-        for locale in catalog['locales']:
+        assert [x['id'] for x in catalog['locales'][:2]] == ['zh-CN','en']
+        for asset in ('cn.gd','zh-CN.json','art.json','hand.ttf','pixel.ttf','OFL-Pixel.txt','OFL-ZCOOLKuaiLe.txt'):
+            assert archive.read('lang/zh-CN/'+asset) == (HERE.parent/'src'/asset).read_bytes(), asset
+        assert not any(x.startswith('lang/en/') for x in archive.namelist())
+        for locale in catalog['locales'][2:]:
             tag = locale['id']
             prefix = f'lang/{tag}/'
             data = json.loads(archive.read(prefix+'locale.json'))
