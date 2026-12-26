@@ -1,0 +1,9 @@
+@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+set "SELKIE_INSTALLER=%~f0"
+powershell.exe -NoLogo -NoProfile -STA -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop';$work=Join-Path ([IO.Path]::GetTempPath()) ('Selkie-Languages-'+[guid]::NewGuid().ToString('N'));[void][IO.Directory]::CreateDirectory($work);try{$bat=[IO.File]::ReadAllText($env:SELKIE_INSTALLER);$zip=Join-Path $work 'payload.zip';$bytes=[Convert]::FromBase64String($bat.Substring($bat.LastIndexOf('::DATA::')+8));[IO.File]::WriteAllBytes($zip,$bytes);if((Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash -ne 'ZIP_DIGEST'){throw 'Installer integrity check failed.'};Expand-Archive -LiteralPath $zip -DestinationPath $work;& (Join-Path $work 'install.ps1')}catch{Write-Host $_.Exception.Message -ForegroundColor Red;exit 1}finally{Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue}"
+set "RESULT=%ERRORLEVEL%"
+pause
+exit /b %RESULT%
+::DATA::

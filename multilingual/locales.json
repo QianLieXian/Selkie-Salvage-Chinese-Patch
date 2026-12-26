@@ -1,0 +1,74 @@
+{
+  "zh-TW": {
+    "name": "繁體中文",
+    "fonts": [
+      "Microsoft JhengHei",
+      "Noto Sans CJK TC",
+      "MingLiU"
+    ]
+  },
+  "ja": {
+    "name": "日本語",
+    "fonts": [
+      "Yu Gothic",
+      "Meiryo",
+      "Noto Sans CJK JP"
+    ]
+  },
+  "ko": {
+    "name": "한국어",
+    "fonts": [
+      "Malgun Gothic",
+      "Noto Sans CJK KR",
+      "Gulim"
+    ]
+  },
+  "ru": {
+    "name": "Русский",
+    "fonts": [
+      "Segoe UI",
+      "Arial",
+      "Noto Sans"
+    ]
+  },
+  "de": {
+    "name": "Deutsch",
+    "fonts": [
+      "Segoe UI",
+      "Arial",
+      "Noto Sans"
+    ]
+  },
+  "fr": {
+    "name": "Français",
+    "fonts": [
+      "Segoe UI",
+      "Arial",
+      "Noto Sans"
+    ]
+  },
+  "es": {
+    "name": "Español",
+    "fonts": [
+      "Segoe UI",
+      "Arial",
+      "Noto Sans"
+    ]
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "fonts": [
+      "Segoe UI",
+      "Arial",
+      "Noto Sans"
+    ]
+  },
+  "tr": {
+    "name": "Türkçe",
+    "fonts": [
+      "Segoe UI",
+      "Arial",
+      "Noto Sans"
+    ]
+  }
+}
